@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101811">
+<title>UK Pagan & Heathen Rights Council</title>
+<style>
+body {
+  margin: 0;
+  background: #101811;
+  color: #eee9dc;
+  font-family: Arial, sans-serif;
+}
+header {
+  text-align: center;
+  padding: 35px 20px;
+  background: #1b2b20;
+  border-bottom: 1px solid #65745b;
+}
+h1 { font-size: 25px; }
+main { padding: 20px; max-width: 600px; margin: auto; }
+section {
+  background: #1b281e;
+  padding: 20px;
+  margin: 18px 0;
+  border-radius: 12px;
+}
+button {
+  background: #a58b55;
+  color: #101811;
+  border: 0;
+  padding: 13px 18px;
+  border-radius: 7px;
+  font-weight: bold;
+  margin: 5px 0;
+}
+input {
+  display: block;
+  width: 95%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: 1px solid #65745b;
+}
+.hidden { display: none; }
+</style>
+</head>
+<body>
+<header>
+<h1>UK Pagan & Heathen Rights Council</h1>
+<p>Unity • Equality • Religious Freedom</p>
+</header>
+<main>
+<section>
+<h2>Our Mission</h2>
+<p>Working towards equality, recognition and representation for Pagan and Heathen communities throughout the United Kingdom.</p>
+</section>
+
+<section>
+<h2>Our Campaigns</h2>
+<ul>
+<li>Recognition of Pagan and Heathen weddings and celebrants.</li>
+<li>Fairer recognition of Pagan and Heathen funeral and cremation practices.</li>
+<li>Challenging prejudice and negative stereotypes.</li>
+<li>Protecting religious freedom and equal treatment.</li>
+<li>Building a stronger voice for our communities.</li>
+</ul>
+</section>
+
+<section>
+<h2>Become a Member</h2>
+<p>Join our community and support our work.</p>
+<input id="email" type="email" placeholder="Email address">
+<input id="password" type="password" placeholder="Password">
+<button onclick="signup()">Create account</button>
+<button onclick="login()">Log in</button>
+<p id="message"></p>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const client = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+async function signup() {
+ const {error} = await client.auth.signUp({
+  email: document.getElementById('email').value,
+  password: document.getElementById('password').value
+ });
+ document.getElementById('message').textContent =
+ error ? error.message : "Please check your email to confirm your membership account.";
+}
+
+async function login() {
+ const {error} = await client.auth.signInWithPassword({
+  email: document.getElementById('email').value,
+  password: document.getElementById('password').value
+ });
+ document.getElementById('message').textContent =
+ error ? error.message : "You are now logged in!";
+}
+</script>
+</body>
+</html>
