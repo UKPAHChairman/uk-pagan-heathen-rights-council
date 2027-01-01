@@ -103,5 +103,74 @@ async function login() {
  error ? error.message : "You are now logged in!";
 }
 </script>
+
+<section id="campaign-support" style="text-align:center;padding:35px 15px;background:#17251b;color:#fff;border-radius:12px;margin:25px 0;">
+  <h2>Stand With Pagan & Heathen Rights</h2>
+  <p>Show your support for equality, recognition and religious freedom.</p>
+
+  <h3><span id="support-count">Loading...</span> Supporters</h3>
+
+  <button id="support-button" style="background:#496b45;color:white;padding:15px 25px;border:0;border-radius:8px;font-size:16px;cursor:pointer;">
+    ❤️ I SUPPORT THIS CAMPAIGN
+  </button>
+
+  <p id="support-message" aria-live="polite"></p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://xcbhaxolgqxzvbtzcdcp.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_UORNF-HURWCJg_G44Jsjlw_PnzuSZwg";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const countElement = document.getElementById("support-count");
+const button = document.getElementById("support-button");
+const message = document.getElementById("support-message");
+
+async function loadCount() {
+  const { data, error } = await supabaseClient.rpc(
+    "get_campaign_support_count"
+  );
+
+  if (error) {
+    countElement.textContent = "Unavailable";
+    return;
+  }
+
+  countElement.textContent = data;
+}
+
+button.addEventListener("click", async () => {
+  if (localStorage.getItem("campaign_supported")) {
+    message.textContent = "Thank you! You've already supported our campaign.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Recording your support...";
+
+  const { data, error } = await supabaseClient.rpc(
+    "add_campaign_support"
+  );
+
+  button.disabled = false;
+
+  if (error) {
+    message.textContent = "Something went wrong. Please try again.";
+    return;
+  }
+
+  localStorage.setItem("campaign_supported", "true");
+  countElement.textContent = data;
+  message.textContent = "Thank you for supporting Pagan and Heathen rights!";
+});
+
+loadCount();
+</script>
+
 </body>
 </html>
