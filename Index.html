@@ -160,7 +160,8 @@ button.addEventListener("click", async () => {
   button.disabled = false;
 
   if (error) {
-    message.textContent = "Something went wrong. Please try again.";
+    message.textContent = "Error: " + error.message;
+console.error(error);
     return;
   }
 
