@@ -153,7 +153,7 @@ button.addEventListener("click", async () => {
   button.disabled = true;
   message.textContent = "Recording your support...";
 
-  const { data, error } = await supabaseClient.rpc(
+  const { data, error } = await client.rpc(
     "add_campaign_support"
   );
 
